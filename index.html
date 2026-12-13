@@ -46,7 +46,8 @@
       <div class="header__container">
         <div class="header__description">
           <h1>America's most awarded online library platform</h1>
-          <h2>Find your dream book with <span class="purple">Library</span></h2>
+          <h2>Find your dream book with <span class="purple">Library</span>
+          </h2>
           <a href="#features">
             <button class="btn">Browse books</button>
           </a>
@@ -107,8 +108,16 @@
     <section id="features">
       <div class="container">
         <div class="row">
+          <div class="books__header"></div>
+          
           <h2 class="section__title">
             Featured <span class="purple">Books</span>
+            <select id="filter">
+              <option value="" disabled selected>Sort</option>
+              <option value="LOW_TO_HIGH">Price, Low to High</option>
+              <option value="HIGH_TO_LOW">Price, High to Low</option>
+              <option value="RATING">Rating</option>
+            </select>
           </h2>
           <div class="books">
             <div class="book">

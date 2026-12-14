@@ -1,6 +1,9 @@
 function renderBooks() {
+  const booksWrapper = document.querySelector('.books');
+  
+ booksWrapper.innerHTML = 
 `<div class="book">
-<figure class="book__img--wrapper">
+ <figure class="book__img--wrapper">
 <img class="book__img" src="assets/david goggins.jpeg" alt="">
 </figure>
 <div class="book__title">
@@ -17,11 +20,11 @@ Can't Hurt Me
 <span class="book__price--normal">$59.95</span> $14.95
 </div>
 </div>`
-
 }
 
-renderBooks();
-
+setTimeout (() => {
+  renderBooks();
+});
 // FAKE DATA
 function getBooks() {
   return [

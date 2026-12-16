@@ -1,16 +1,27 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
   <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Library</title>
-  <link rel="stylesheet" href="styles.css">
-  <!-- UPDATE: using css version of font awesome so no need for kit -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-</head>
 
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
+
+<meta
+  name="description"
+  content="Discover your next favorite book at Library. Explore thousands of affordable books online."
+>
+
+
+  <title>Library | Discover Your Next Favorite Book</title>
+
+  <link rel="stylesheet" href="styles.css">
+
+  <link rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+</head>
 <body>
   <section id="landing">
     <nav>
@@ -108,17 +119,18 @@
     <section id="features">
       <div class="container">
         <div class="row">
-          <div class="books__header"></div>
-          
-          <h2 class="section__title">
-            Featured <span class="purple">Books</span>
-            <select id="filter">
-              <option value="" disabled selected>Sort</option>
-              <option value="LOW_TO_HIGH">Price, Low to High</option>
-              <option value="HIGH_TO_LOW">Price, High to Low</option>
-              <option value="RATING">Rating</option>
-            </select>
-          </h2>
+          <div class="books__header">
+  <h2 class="section__title">
+    Featured <span class="purple">Books</span>
+  </h2>
+
+  <select id="filter" aria-label="Sort books">
+    <option value="" disabled selected>Sort</option>
+    <option value="LOW_TO_HIGH">Price, Low to High</option>
+    <option value="HIGH_TO_LOW">Price, High to Low</option>
+    <option value="RATING">Rating</option>
+  </select>
+</div>
           <div class="books">
             <div class="book">
               <figure class="book__img--wrapper">

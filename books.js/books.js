@@ -1,20 +1,22 @@
 function renderBooks() {
   const booksWrapper = document.querySelector(".books");
 
-  if (!booksWrapper) {
-    console.error('Could not find an element with class "books".');
-    return;
-  }
-
   const books = getBooks();
 
-  const booksHTML = books.map((book) => {
-    return `
-      <div class="book">
+  console.log(filter)
+  if (filter ==='LOW_TO_HIGH') {
+    
+  }
+
+  const booksHtml = books
+  .map((book) => {
+    return `<div class="book">
         <figure class="book__img--wrapper">
-          <img class="book__img" src="${book.url}" alt="${book.title}">
+          <img class="book__img" src="${books.url}" alt="">
         </figure>
-        <div class="book__title">${book.title}</div>
+        <div class="book__title">
+        ${book.title}
+        </div>
         <div class="book__ratings">
           <i class="fas fa-star"></i>
           <i class="fas fa-star"></i>
@@ -23,19 +25,25 @@ function renderBooks() {
           <i class="fas fa-star-half-alt"></i>
         </div>
         <div class="book__price">
-          <span class="book__price--normal">$${book.originalPrice}</span>
-          $${book.salePrice}
+          <span>$${book.originalPrice.toFixed(2)}</span>
+          
         </div>
-      </div>
-    `;
-  }).join("");
+      </div>`;
+  })
+  .join("");
 
-  booksWrapper.innerHTML = booksHTML;
-  console.log(booksHTML)
-  // booksWrappr.innerHTML = 
+booksWrapper.innerHTML = booksHTML;
 }
 
-renderBooks();
+function filterBooks(event) {
+  renderBooks(event.target.value);
+}
+
+setTimeout(() => {
+  renderBooks();
+});
+
+
 
 // FAKE DATA
 function getBooks() {

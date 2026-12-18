@@ -1,47 +1,59 @@
-function renderBooks() {
+function renderBooks(filter) {
   const booksWrapper = document.querySelector(".books");
 
   const books = getBooks();
 
-  console.log(filter)
-  if (filter ==='LOW_TO_HIGH') {
-    
+
+  if (filter === "LOW_TO_HIGH") {
+    console.log(filter)
+   const filteredBooks = books.sort((a, b) => a.originalPrice - b.originalPrice);
+   console.log(filteredBooks);
   }
+ 
 
-  const booksHtml = books
-  .map((book) => {
-    return `<div class="book">
-        <figure class="book__img--wrapper">
-          <img class="book__img" src="${books.url}" alt="">
-        </figure>
-        <div class="book__title">
-        ${book.title}
-        </div>
-        <div class="book__ratings">
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star"></i>
-          <i class="fas fa-star-half-alt"></i>
-        </div>
-        <div class="book__price">
-          <span>$${book.originalPrice.toFixed(2)}</span>
-          
-        </div>
-      </div>`;
-  })
-  .join("");
+  const booksHtml = filteredBooks
+    .map((book) => {
+      return `
+        <div class="book">
+          <figure class="book__img--wrapper">
+            <img 
+              class="book__img" 
+              src="${book.url}" 
+              alt="${book.title}"
+            >
+          </figure>
 
-booksWrapper.innerHTML = booksHTML;
+          <div class="book__title">
+            ${book.title}
+          </div>
+
+          <div class="book__ratings">
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+            <i class="fas fa-star-half-alt"></i>
+          </div>
+
+          <div class="book__price">
+            <span>$${book.originalPrice.toFixed(2)}</span>
+          </div>
+        </div>
+      `;
+    })
+    .join("");
+
+  booksWrapper.innerHTML = booksHtml;
 }
 
 function filterBooks(event) {
   renderBooks(event.target.value);
 }
 
-setTimeout(() => {
-  renderBooks();
-});
+renderBooks();
+
+
+
 
 
 

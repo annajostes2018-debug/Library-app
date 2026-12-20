@@ -46,6 +46,7 @@ function filterBooks(event) {
 
 renderBooks();
 
+
 // FAKE DATA
 function getBooks() {
   return [

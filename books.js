@@ -1,5 +1,5 @@
 function renderBooks(filter) {
-  const booksWrapper = document.querySelector(".books");
+ const booksWrapper = document.querySelector("#features .books");
 
   const books = getBooks();
 

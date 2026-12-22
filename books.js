@@ -10,7 +10,12 @@ function renderBooks(filter) {
 else if (filter === "HIGH_TO_LOW") {
     books.sort((a, b) => b.originalPrice - a.originalPrice);
   }
- 
+
+  else if (filter === "RATING") {
+    books.sort((a, b) => b.rating - a.rating);
+  }
+
+
   const booksHtml = books
     .map((book) => {
       return `<div class="book">
@@ -20,24 +25,36 @@ else if (filter === "HIGH_TO_LOW") {
           <div class="book__title">
             ${book.title}
           </div>
-
           <div class="book__ratings">
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star"></i>
-            <i class="fas fa-star-half-alt"></i>
+            ${ratingHTML(book.rating)}
           </div>
-
           <div class="book__price">
-            <span>$${book.originalPrice.toFixed(2)}</span>
+            ${priceHTML(book.originalPrice, book.salePrice)}
           </div>
-        </div>
-      `;
+        </div>`;
     })
     .join("");
 
   booksWrapper.innerHTML = booksHtml;
+}
+
+function priceHTML(originalPrice, salePrice) {
+  if (!salePrice) {
+    return `${originalPrice}`
+  }
+  console.log(originalPrice, salePrice);
+  // <span class="book__price--normal">$59.95</span> $24.95
+}
+
+function ratingHTML(rating) {
+    let ratingHTML = "";
+ for (let i = 0; i <Math.floor(rating); ++i) {
+    ratingHTML += `<i class="fas fa-star"></i>\n`;
+  }
+  if (!Number.isInteger(rating)) {
+    ratingHTML += `<i class="fas fa-star-half-alt"></i>\n`;
+  }
+  return ratingHTML;
 }
 
 function filterBooks(event) {
